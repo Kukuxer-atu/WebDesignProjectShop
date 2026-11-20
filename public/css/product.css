@@ -1,13 +1,12 @@
 
 /* =========================================
    CACTUSHOP — PRODUCT PAGE
-   Colours and shared styles: styles.css
+   Shared colours are in styles.css
 ========================================= */
 
-/* Page height includes extra soil below the first screen */
+/* Main page and desktop height */
 .cactus-product-page {
     --stage-height: max(100svh, 700px);
-
     position: relative;
     min-height: calc(var(--stage-height) + 290px);
     background: var(--cream);
@@ -32,18 +31,19 @@
 }
 
 /* =========================================
-   MAIN LAYOUT
+   DESKTOP — FULL-SCREEN SHOWCASE
 ========================================= */
 
-/* Cactus left, information right */
+/* Cactus left, details right */
 .product-showcase {
     display: grid;
     grid-template-columns: 52% 48%;
     min-height: var(--stage-height);
 }
 
-/* Cactus sits at the bottom of its column */
+/* Cactus image */
 .product-visual {
+    position: relative;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -60,7 +60,6 @@
     animation: cactusRise 1.1s ease-out both;
 }
 
-/* Auto proportions prevent empty space inside the image */
 .product-cactus-image {
     display: block;
     width: auto;
@@ -70,22 +69,29 @@
     transform: translateY(22px);
 }
 
-/* Soil spans the page and extends below the first screen */
+/* Soil is hidden by default; desktop adds it below */
 .product-ground {
-    position: absolute;
-    top: calc(var(--stage-height) - 20px);
-    left: 0;
-    width: 100%;
-    height: 415px;
-    z-index: 2;
-    pointer-events: none;
+    display: none;
+}
 
-    background: url("/images/soil-ground.png")
-        center top / auto 415px repeat-x;
+/* Full-width soil on desktop only */
+@media (min-width: 1101px) {
+    .cactus-product-page::after {
+        content: "";
+        position: absolute;
+        top: calc(var(--stage-height) - 90px);
+        left: 0;
+        width: 100%;
+        height: 380px;
+        background: url("/images/soil-ground.png")
+            center top / auto 380px repeat-x;
+        z-index: 2;
+        pointer-events: none;
+    }
 }
 
 /* =========================================
-   PRODUCT INFORMATION
+   PRODUCT DETAILS — SHARED
 ========================================= */
 
 .product-details {
@@ -109,7 +115,7 @@
     font-weight: 600;
 }
 
-/* Product title and underline */
+/* Name and underline */
 .product-name {
     margin: 0;
     font: 700 clamp(48px, 5vw, 82px)/1.08 Georgia, serif;
@@ -132,9 +138,10 @@
 }
 
 /* =========================================
-   PRICE AND BUY BUTTON
+   PURCHASE CONTROLS — SHARED
 ========================================= */
 
+/* Price */
 .product-purchase {
     width: 100%;
     margin-top: 55px;
@@ -146,13 +153,14 @@
     font: 700 clamp(44px, 4vw, 65px) Georgia, serif;
 }
 
+/* Quantity and Buy Now */
 .product-buy-form {
     display: flex;
     align-items: center;
     gap: 20px;
+    width: 100%;
 }
 
-/* Quantity selector */
 .quantity-control {
     display: flex;
     align-items: center;
@@ -192,7 +200,7 @@
     -webkit-appearance: none;
 }
 
-/* Buy Now */
+/* Buy Now button */
 .product-buy-btn {
     flex: 1;
     min-width: 165px;
@@ -217,7 +225,7 @@
    ENTRANCE ANIMATIONS
 ========================================= */
 
-/* Cactus rises from the ground */
+/* Cactus rises */
 @keyframes cactusRise {
     from {
         opacity: 0;
@@ -229,7 +237,7 @@
     }
 }
 
-/* Product details enter from the right */
+/* Information slides from the right */
 @keyframes detailsSlide {
     from {
         opacity: 0;
@@ -245,7 +253,7 @@
     animation: detailsSlide .8s ease-out both;
 }
 
-/* Stagger the product information */
+/* Animation delays */
 .product-category    { animation-delay: .25s; }
 .product-name        { animation-delay: .35s; }
 .product-underline   { animation-delay: .45s; }
@@ -253,36 +261,112 @@
 .product-purchase    { animation-delay: .75s; }
 
 /* =========================================
-   TABLET
+   TABLET — TWO BOTANICAL CARDS
+   701px to 1100px
 ========================================= */
 
-@media (max-width: 1000px) {
+@media (min-width: 701px) and (max-width: 1100px) {
+
+    /* Space around the two cards */
+    .cactus-product-page {
+        min-height: 0;
+        padding: 85px 4% 55px;
+    }
+
     .product-showcase {
-        grid-template-columns: 50% 50%;
+        grid-template-columns: minmax(0, 45%) minmax(0, 55%);
+        gap: 16px;
+        min-height: 0;
     }
 
+    /* Left: illustration panel */
+    .product-visual {
+        min-height: 520px;
+        padding: 25px 12px 0;
+        border-radius: 25px;
+        background:
+            radial-gradient(
+                ellipse at 50% 70%,
+                var(--light-green),
+                var(--cream) 75%
+            );
+    }
+
+    .product-cactus-image {
+        max-width: 100%;
+        max-height: 480px;
+        transform: translateY(12px);
+    }
+
+    /* Right: white information card */
     .product-details {
-        padding: 80px 6% 60px 3%;
+        padding: 35px 7%;
+        border-radius: 25px;
+        background: var(--white);
+        box-shadow: 0 10px 35px rgba(38, 61, 45, .06);
     }
 
+    .product-category {
+        font-size: 15px;
+        margin-bottom: 16px;
+    }
+
+    .product-name {
+        font-size: clamp(35px, 4.5vw, 56px);
+    }
+
+    .product-underline {
+        width: 75px;
+        height: 5px;
+        margin: 20px 0;
+    }
+
+    .product-description {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .product-purchase {
+        margin-top: 32px;
+    }
+
+    .product-price {
+        font-size: 44px;
+        margin-bottom: 20px;
+    }
+
+    /* Purchase controls wrap if necessary */
     .product-buy-form {
         flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .quantity-control {
+        width: 145px;
+        height: 54px;
+    }
+
+    .product-buy-btn {
+        flex: 1 1 165px;
+        max-width: none;
+        height: 54px;
+        font-size: 19px;
     }
 }
 
 /* =========================================
-   MOBILE
+   MOBILE — VERTICAL PRODUCT SHOWCASE
+   Up to 700px
 ========================================= */
 
 @media (max-width: 700px) {
 
-    /* Mobile uses its own cactus-section height */
+    /* No extra soil space */
     .cactus-product-page {
-        --mobile-visual-height: min(63svh, 570px);
-        min-height: auto;
+        min-height: 0;
     }
 
-    /* Stack the cactus above the information */
+    /* Cactus first, information underneath */
     .product-showcase {
         display: flex;
         flex-direction: column;
@@ -290,65 +374,103 @@
     }
 
     .product-back-link {
-        top: 22px;
-        left: 22px;
+        top: 18px;
+        left: 6%;
         font-size: 15px;
     }
 
-    /* Larger cactus, sitting directly on the soil */
+    /* Soft illustrated cactus area */
     .product-visual {
-        height: var(--mobile-visual-height);
-        padding-top: 65px;
+        height: clamp(340px, 52svh, 480px);
+        min-height: 0;
+        padding: 58px 6% 0;
         flex-shrink: 0;
+        background:
+            radial-gradient(
+                ellipse at 50% 75%,
+                var(--light-green),
+                transparent 65%
+            );
     }
 
+    /* Cactus centered without extra space */
     .product-cactus-image {
-        max-width: 92%;
+        max-width: 100%;
         max-height: 100%;
-        transform: translateY(10px);
+        transform: translateY(8px);
     }
 
-    /* Thin soil edge instead of a thick divider */
-    .product-ground {
-        top: calc(var(--mobile-visual-height) - 20px);
-        height: 36px;
-        background-size: auto 240px;
-    }
-
+    /* Information directly below the illustration */
     .product-details {
-        padding: 65px 7% 70px;
+        padding: 25px 6% 55px;
+    }
+
+    .product-category {
+        padding: 7px 18px;
+        margin-bottom: 14px;
+        font-size: 14px;
     }
 
     .product-name {
-        font-size: clamp(42px, 9vw, 58px);
+        font-size: clamp(36px, 9vw, 54px);
+        line-height: 1.1;
+    }
+
+    .product-underline {
+        width: 70px;
+        height: 5px;
+        margin: 18px 0;
     }
 
     .product-description {
-        font-size: 17px;
+        font-size: 16px;
+        line-height: 1.6;
     }
 
     .product-purchase {
-        margin-top: 35px;
+        margin-top: 28px;
     }
 
+    .product-price {
+        font-size: 42px;
+        margin-bottom: 18px;
+    }
+
+    /* Quantity left, full-width remaining button */
     .product-buy-form {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
         gap: 12px;
-        flex-wrap: wrap;
     }
 
     .quantity-control {
-        width: 130px;
-        height: 56px;
+        width: 112px;
+        height: 52px;
+    }
+
+    .quantity-control button {
+        font-size: 22px;
+    }
+
+    .quantity-input {
+        width: 28px;
+        font-size: 17px;
     }
 
     .product-buy-btn {
-        min-width: 140px;
-        height: 56px;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        height: 52px;
         font-size: 18px;
     }
 }
 
-/* Respect reduced-motion settings */
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
     .product-image-wrap,
     .animate-detail {

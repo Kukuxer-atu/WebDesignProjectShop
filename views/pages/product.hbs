@@ -10,19 +10,23 @@
   <section class="product-showcase">
 
     <!-- LEFT: WATERCOLOUR CACTUS -->
-    <div class="product-visual">
+    
+<!-- LEFT: CACTUS AND SOIL -->
+<div class="product-visual">
 
-      <div class="product-image-wrap">
+    <div class="product-image-wrap">
         <img
-          src="{{product.image}}"
-          alt="{{product.alt}}"
-          class="product-cactus-image"
+            src="{{product.image}}"
+            alt="{{product.alt}}"
+            class="product-cactus-image"
         >
-      </div>
-
-     
-
     </div>
+
+    <!-- Soil beneath the cactus -->
+    <div class="product-ground" aria-hidden="true"></div>
+
+</div>
+
 
     <!-- RIGHT: PRODUCT DETAILS -->
     <div class="product-details">
@@ -91,8 +95,6 @@
 
     </div>
   </section>
-  <!-- Full-width soil at the bottom -->
-<div class="product-ground" aria-hidden="true"></div>
 </main>
 
 <script src="/js/product.js" defer></script>

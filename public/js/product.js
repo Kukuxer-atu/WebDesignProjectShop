@@ -8,10 +8,10 @@ if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
 }
 
-/* Scroll down slightly when opening or reloading a product */
+/* Focus on product on desktop; start normally on smaller screens */
 window.addEventListener("pageshow", () => {
     window.scrollTo({
-        top: 140,
+        top: window.innerWidth > 1100 ? 180 : 0,
         behavior: "instant"
     });
 });
