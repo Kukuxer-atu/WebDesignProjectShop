@@ -1,354 +1,92 @@
 
-// =========================================
-// CACTUSHOP - ANIMATED CART QUANTITY
-// =========================================
+/* =========================================
+   CACTUSHOP — SHOP QUANTITY
+   Choose quantity, then add to cart.
+========================================= */
 
-(() => {
+document.addEventListener("DOMContentLoaded", () => {
 
-    const cards = document.querySelectorAll(
-        "[data-shop-cart]"
-    );
+    document.querySelectorAll("[data-shop-cart]").forEach(card => {
 
-    if (!cards.length) return;
-
-    // These functions already exist in cart.js
-    if (
-        typeof getCart !== "function" ||
-        typeof addToCart !== "function" ||
-        typeof setQuantity !== "function" ||
-        typeof removeFromCart !== "function"
-    ) {
-        console.error(
-            "CactuShop: Load cart.js before shop-quantity.js"
-        );
-        return;
-    }
-
-
-    // =====================================
-    // GET CURRENT PRODUCT QUANTITY
-    // =====================================
-
-    function getQuantity(id) {
-
-        const cart = getCart();
-
-        const product = cart.find(
-            item => String(item.id) === String(id)
-        );
-
-        return product ? Number(product.qty) || 0 : 0;
-
-    }
-
-
-    // =====================================
-    // UPDATE THE CART
-    // =====================================
-
-    function updateQuantity(id, newQuantity) {
-
-        const quantity = Math.max(
-            0,
-            Math.min(99, newQuantity)
-        );
-
-        const currentQuantity = getQuantity(id);
-
-        if (quantity === 0) {
-
-            removeFromCart(id);
-
-        } else if (currentQuantity === 0) {
-
-            addToCart(id, quantity);
-
-        } else {
-
-            setQuantity(id, quantity);
-
-        }
-
-    }
-
-
-    // =====================================
-    // REFRESH CARD APPEARANCE
-    // =====================================
-
-    function refreshCard(card) {
-
+        const input = card.querySelector("[data-shop-qty]");
+        const add = card.querySelector("[data-shop-add]");
+        const plus = card.querySelector("[data-shop-plus]");
+        const minus = card.querySelector("[data-shop-minus]");
+        const panel = card.querySelector("[data-shop-qty-panel]");
+        const status = card.querySelector("[data-shop-status]");
         const id = card.dataset.productId;
-        const name = card.dataset.productName;
 
-        const quantity = getQuantity(id);
+        if (!input || !add || !plus || !minus) return;
 
-        const isAdded = quantity > 0;
+        // Allow the quantity panel to be used when revealed
+        panel?.removeAttribute("inert");
+        panel?.removeAttribute("aria-hidden");
 
-        const addButton = card.querySelector(
-            "[data-shop-add]"
-        );
-
-        const panel = card.querySelector(
-            "[data-shop-qty-panel]"
-        );
-
-        const input = card.querySelector(
-            "[data-shop-qty]"
-        );
-
-        // Animate the card
-        card.classList.toggle(
-            "is-added",
-            isAdded
-        );
-
-        // Change button into Added indicator
-        addButton.disabled = isAdded;
-
-        addButton.setAttribute(
-            "aria-label",
-            isAdded
-                ? `${name} added to cart`
-                : `Add ${name} to cart`
-        );
-
-        // Quantity controls are only accessible
-        // when the product is in the cart
-        panel.inert = !isAdded;
-
-        panel.setAttribute(
-            "aria-hidden",
-            String(!isAdded)
-        );
-
-        // Display quantity
-        input.value = quantity;
-
-    }
-
-
-    // =====================================
-    // ACCESSIBLE ANNOUNCEMENT
-    // =====================================
-
-    function announce(card) {
-
-        const status = card.querySelector(
-            "[data-shop-status]"
-        );
-
-        const quantity = getQuantity(
-            card.dataset.productId
-        );
-
-        status.textContent = quantity === 0
-            ? `${card.dataset.productName} removed from cart`
-            : `${card.dataset.productName}: ${quantity} in cart`;
-
-    }
-
-
-    // =====================================
-    // REFRESH AFTER CHANGE
-    // =====================================
-
-    function applyQuantity(card, quantity) {
-
-        const panel = card.querySelector(
-            "[data-shop-qty-panel]"
-        );
-
-        const focusWasInside = panel.contains(
-            document.activeElement
-        );
-
-        updateQuantity(
-            card.dataset.productId,
-            quantity
-        );
-
-        refreshCard(card);
-        announce(card);
-
-        // If quantity reaches zero, return focus
-        // to the original Add button
-        if (
-            getQuantity(card.dataset.productId) === 0 &&
-            focusWasInside
-        ) {
-            card.querySelector(
-                "[data-shop-add]"
-            ).focus();
-        }
-
-    }
-
-
-    // =====================================
-    // BUTTON CLICK EVENTS
-    // =====================================
-
-    document.addEventListener("click", (event) => {
-
-        // Initial Add to Cart
-        const addButton = event.target.closest(
-            "[data-shop-add]"
-        );
-
-        if (addButton) {
-
-            const card = addButton.closest(
-                "[data-shop-cart]"
+        // Keep the chosen quantity between 1 and 99
+        function getQuantity() {
+            return Math.max(
+                1,
+                Math.min(99, parseInt(input.value, 10) || 1)
             );
-
-            if (!card) return;
-
-            if (getQuantity(card.dataset.productId) === 0) {
-
-                applyQuantity(card, 1);
-
-            }
-
-            return;
         }
 
-
-        // Increase quantity
-        const plusButton = event.target.closest(
-            "[data-shop-plus]"
-        );
-
-        if (plusButton) {
-
-            const card = plusButton.closest(
-                "[data-shop-cart]"
-            );
-
-            if (!card) return;
-
-            const current = getQuantity(
-                card.dataset.productId
-            );
-
-            applyQuantity(card, current + 1);
-
-            return;
+        function setQuantity(qty) {
+            input.value = Math.max(1, Math.min(99, qty));
         }
 
-
-        // Decrease quantity
-        const minusButton = event.target.closest(
-            "[data-shop-minus]"
-        );
-
-        if (minusButton) {
-
-            const card = minusButton.closest(
-                "[data-shop-cart]"
-            );
-
-            if (!card) return;
-
-            const current = getQuantity(
-                card.dataset.productId
-            );
-
-            applyQuantity(card, current - 1);
-
-        }
-
-    });
-
-
-    // =====================================
-    // MANUAL QUANTITY INPUT
-    // =====================================
-
-    document.addEventListener("change", (event) => {
-
-        const input = event.target;
-
-        if (!input.matches("[data-shop-qty]")) {
-            return;
-        }
-
-        const card = input.closest(
-            "[data-shop-cart]"
-        );
-
-        if (!card) return;
-
-        const enteredValue = input.value.trim();
-
-        // Reject invalid input and restore
-        // the current cart quantity
-        if (!/^\d+$/.test(enteredValue)) {
-
-            refreshCard(card);
-            return;
-
-        }
-
-        const quantity = Number(enteredValue);
-
-        if (!Number.isSafeInteger(quantity)) {
-
-            refreshCard(card);
-            return;
-
-        }
-
-        applyQuantity(card, quantity);
-
-    });
-
-
-    // Commit a typed number when Enter is pressed
-    document.addEventListener("keydown", (event) => {
-
-        if (
-            event.key === "Enter" &&
-            event.target.matches("[data-shop-qty]")
-        ) {
-
-            event.preventDefault();
-            event.target.blur();
-
-        }
-
-    });
-
-
-    // =====================================
-    // INITIALISE CARDS
-    // =====================================
-
-    function refreshAllCards() {
-
-        cards.forEach(card => {
-            refreshCard(card);
+        // Increase or decrease without saving to cart
+        plus.addEventListener("click", () => {
+            setQuantity(getQuantity() + 1);
         });
 
-    }
+        minus.addEventListener("click", () => {
+            setQuantity(getQuantity() - 1);
+        });
 
-    refreshAllCards();
+        // Validate manually entered quantity
+        input.addEventListener("change", () => {
+            setQuantity(getQuantity());
+        });
 
+        // Add selected quantity and show confirmation
+        let feedbackTimer;
 
-    // Refresh when returning to the page
-    window.addEventListener(
-        "pageshow",
-        refreshAllCards
-    );
+        add.addEventListener("click", () => {
+            const qty = getQuantity();
 
+            try {
+                addToCart(id, qty);
 
-    // Sync if cart changes in another tab
-    window.addEventListener("storage", (event) => {
+                // Reset selection for the next addition
+                setQuantity(1);
 
-        if (event.key === "cart") {
-            refreshAllCards();
-        }
+                // Restart the success animation
+                add.classList.remove("is-confirmed");
+                void add.offsetWidth;
+                add.classList.add("is-confirmed");
+
+                // Restore pink button after one second
+                clearTimeout(feedbackTimer);
+
+                feedbackTimer = setTimeout(() => {
+                    add.classList.remove("is-confirmed");
+                }, 1000);
+
+                // Accessible confirmation message
+                if (status) {
+                    status.textContent =
+                        `${qty} ${card.dataset.productName} added to cart.`;
+                }
+
+            } catch (error) {
+                if (status) {
+                    status.textContent = "Could not update the cart.";
+                }
+
+                console.error(error);
+            }
+        });
 
     });
 
-})();
+});

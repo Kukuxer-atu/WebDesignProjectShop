@@ -1,0 +1,19 @@
+/* =========================================
+   CACTUSHOP - ABOUT US PAGE
+========================================= */
+
+.about-title,
+.about-story h2 {
+    font-family: var(--heading-font);
+    font-weight: bold;
+}
+
+.about-title {
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+.about-image {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+}

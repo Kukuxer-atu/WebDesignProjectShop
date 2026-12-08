@@ -1,4 +1,3 @@
-
 [
   {
     "id": "1",
@@ -69,7 +68,7 @@
     "category": "Round",
     "description": "A beautiful round cactus with golden spines and a striking desert appearance.",
     "price": 18.99,
-    "image": "/images/products/goldenBarrelCactus.webp",
+    "image": "/images/products/columnar.webp",
     "alt": "Golden barrel cactus in a pot"
   },
   {

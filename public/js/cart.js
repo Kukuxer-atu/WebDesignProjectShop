@@ -1,180 +1,456 @@
+/* =========================================
+   CACTUSHOP — SHOPPING CART
+   Saved in browser localStorage
+========================================= */
 
-const CART_KEY = 'cart';
+const CART_KEY = "cactushop-cart-v1";
+const MAX_QUANTITY = 99;
 
-function cartItemHTML(product, qty) {
-  return `
-    <li class="cart-item">
-        <img src="https://placehold.co/80x80" alt="{{alt}}" width="80" height="80">     
-        <a href="/product/${product.id}">${product.name}</a>
-        <p class="price">${euro(product.price)} each</p>
-      </div>
-      <label for="qty-${product.id}">Quantity</label>
-      <input type="number" id="qty-${product.id}" min="1" max="99"
-             value="${qty}" data-qty="${product.id}">
-      <p class="line-total">${euro(product.price * qty)}</p>
-      <button type="button" data-remove="${product.id}">
-        Remove <span class="visually-hidden">${product.name}</span>
-      </button>
-    </li>`;
-}
+/* =========================================
+   CART STORAGE
+========================================= */
 
-// HTML for the total at the bottom of the cart
-function cartSummaryHTML(total) {
-  return `
-    <div class="cart-summary">
-      <p>Total: <strong>${euro(total)}</strong></p>
-      <a href="/checkout" class="checkout-link">Go to checkout</a>
-    </div>`;
-}
+function readCart() {
+    try {
+        let raw = localStorage.getItem(CART_KEY);
 
-// HTML shown when the cart has nothing in it
-function emptyCartHTML() {
-  return `<p>Your cart is empty. <a href="/shop">Visit the shop</a></p>`;
-}
+        // Import products from the old cart format once.
+        if (raw === null) {
+            const old = JSON.parse(localStorage.getItem("cart") || "[]");
 
-// ---------- reading and saving the cart ----------
+            if (Array.isArray(old) && old.length) {
+                const combined = new Map();
 
-// get the cart from localStorage (an empty list if nothing is saved yet)
-function getCart() {
-  try {
-    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
-  } catch (error) {
-    // the saved data was broken, so start again with an empty cart
-    return [];
-  }
-}
+                for (const item of old) {
+                    if (item?.id == null) continue;
 
-// save the cart to localStorage and update the count in the nav
-function saveCart(cart) {
-  localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  updateCartCount();
-}
+                    const id = String(item.id);
+                    const qty = Math.floor(Number(item.qty ?? item.quantity));
 
-// add one of a product (or more, if qty is given)
-function addToCart(id, qty = 1) {
-  const cart = getCart();
-  const item = cart.find((i) => i.id === id);
-  if (item) {
-    item.qty += qty; // already in the cart: increase the quantity
-  } else {
-    cart.push({ id: id, qty: qty }); // not in the cart yet: add it
-  }
-  saveCart(cart);
-}
+                    if (!Number.isFinite(qty) || qty < 1) continue;
 
-// change the quantity of a product that is already in the cart
-function setQuantity(id, qty) {
-  const cart = getCart();
-  const item = cart.find((i) => i.id === id);
-  if (item) {
-    item.qty = qty;
-    saveCart(cart);
-  }
-}
+                    combined.set(
+                        id,
+                        Math.min(MAX_QUANTITY, (combined.get(id) || 0) + qty)
+                    );
+                }
 
-// take a product out of the cart completely
-function removeFromCart(id) {
-  const cart = getCart().filter((i) => i.id !== id);
-  saveCart(cart);
-}
+                raw = JSON.stringify(
+                    [...combined].map(([id, quantity]) => ({ id, quantity }))
+                );
+                localStorage.setItem(CART_KEY, raw);
+            }
+        }
 
-// empty the whole cart (useful after checkout)
-function clearCart() {
-  saveCart([]);
-}
+        const saved = JSON.parse(raw || "[]");
+        if (!Array.isArray(saved)) return [];
 
-// total number of items, e.g. 2 coffees + 1 mug = 3
-function cartCount() {
-  return getCart().reduce((sum, i) => sum + i.qty, 0);
-}
-
-// ---------- updating the page ----------
-
-// format a number as euro, e.g. 12.5 -> "€12.50"
-function euro(amount) {
-  return '€' + Number(amount).toFixed(2);
-}
-
-// put the item count into every element with data-cart-count
-function updateCartCount() {
-  document.querySelectorAll('[data-cart-count]').forEach((el) => {
-    el.textContent = cartCount();
-  });
-}
-
-// build the cart page from what is in localStorage
-async function renderCart() {
-  const container = document.getElementById('cart-items');
-  const cart = getCart();
-
-  if (cart.length === 0) {
-    container.innerHTML = emptyCartHTML();
-    return;
-  }
-
-  // get the full product details from the server
-  const response = await fetch('/api/products');
-  const products = await response.json();
-
-  let rows = '';
-  let total = 0;
-  cart.forEach((item) => {
-    const product = products.find((p) => p.id === item.id);
-    if (product) {
-      rows += cartItemHTML(product, item.qty);
-      total += product.price * item.qty;
+        return saved
+            .filter(item => item && item.id != null)
+            .map(item => ({
+                id: String(item.id),
+                quantity: Math.min(
+                    MAX_QUANTITY,
+                    Math.max(1, Math.floor(Number(item.quantity) || 1))
+                )
+            }));
+    } catch {
+        return [];
     }
-  });
-
-  container.innerHTML = `<ul class="cart-list">${rows}</ul>` + cartSummaryHTML(total);
 }
 
-// ---------- listening for clicks and changes ----------
+function saveCart(items) {
+    localStorage.setItem(CART_KEY, JSON.stringify(items));
+    updateCartBadge();
+}
 
-// one click listener for the whole page. It checks what was clicked.
-document.addEventListener('click', (event) => {
-  // an "Add to cart" button
-  const addButton = event.target.closest('[data-add-to-cart]');
-  if (addButton) {
-    const id = addButton.dataset.addToCart;
-    addToCart(id);
-    // show a message near the button (screen readers read it out too)
-    const message = addButton.parentElement.querySelector('[data-cart-message]')
-                 || document.querySelector('[data-cart-message]');
-    if (message) {
-      const card = addButton.closest('article');
-      const name = card ? card.querySelector('h1, h2').textContent : 'Item';
-      message.textContent = `Added ${name} to your cart.`;
+function setQuantity(id, quantity) {
+    const items = readCart();
+    const index = items.findIndex(item => item.id === String(id));
+    const next = Math.min(
+        MAX_QUANTITY,
+        Math.max(0, Math.floor(Number(quantity) || 0))
+    );
+
+    if (next === 0 && index !== -1) {
+        items.splice(index, 1);
+    } else if (index !== -1) {
+        items[index].quantity = next;
+    } else if (next > 0) {
+        items.push({ id: String(id), quantity: next });
     }
-  }
 
-  // a "Remove" button on the cart page
-  const removeButton = event.target.closest('[data-remove]');
-  if (removeButton) {
-    removeFromCart(removeButton.dataset.remove);
-    renderCart();
-  }
+    saveCart(items);
+}
+
+function addToCart(id, quantity = 1) {
+    const current = readCart().find(item => item.id === String(id));
+    setQuantity(id, (current?.quantity || 0) + quantity);
+}
+
+/* =========================================
+   HEADER CART COUNTER
+========================================= */
+
+function updateCartBadge() {
+    const count = readCart().reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
+    document.querySelectorAll(".cart-count, [data-cart-count]").forEach(badge => {
+        badge.textContent = count;
+
+        if (badge.classList.contains("cart-count")) {
+            badge.style.display = count ? "flex" : "none";
+        }
+    });
+}
+
+/* =========================================
+   HELPERS
+========================================= */
+
+const euro = amount => `€${Number(amount).toFixed(2)}`;
+
+function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+/* =========================================
+   CART SHELVES — SAME ARTWORK AS HOME PAGE
+   Desktop: 4 | Tablet: 3 | Phone: 2
+========================================= */
+
+let lastShelfCapacity = 0;
+let cachedShelfLines = null;
+
+function getShelfCapacity() {
+    if (window.matchMedia("(max-width: 576px)").matches) return 2;
+    if (window.matchMedia("(max-width: 991px)").matches) return 3;
+    return 4;
+}
+
+function renderCartShelves(lines) {
+    const shelves = document.getElementById("cart-shelves");
+    const template = document.getElementById("cart-shelf-template");
+    if (!shelves || !template) return;
+
+    cachedShelfLines = lines;
+    const capacity = getShelfCapacity();
+    lastShelfCapacity = capacity;
+    shelves.replaceChildren();
+
+    // Each individual cactus appears once per unit of quantity.
+    const plants = lines.flatMap(({ product, quantity }) =>
+        Array.from({ length: quantity }, () => product)
+    );
+
+    // Display one empty shelf when no plants have been added yet.
+    const shelfCount = Math.max(1, Math.ceil(plants.length / capacity));
+
+    for (let i = 0; i < shelfCount; i++) {
+        const shelf = template.content.firstElementChild.cloneNode(true);
+        const plantArea = shelf.querySelector(".cart-shelf-plants");
+        const shelfPlants = plants.slice(i * capacity, (i + 1) * capacity);
+
+        shelfPlants.forEach(product => {
+            const link = document.createElement("a");
+            link.className = "cart-shelf-plant";
+            link.href = `/product/${encodeURIComponent(product.id)}`;
+            link.title = product.name || "View cactus";
+            link.setAttribute("aria-label", `View ${product.name || "cactus"}`);
+
+            // Product-name label, styled like the home page category pills.
+            const label = document.createElement("span");
+            label.className = "cart-shelf-label";
+            label.textContent = product.name || "Cactus";
+            label.setAttribute("aria-hidden", "true");
+
+            const image = document.createElement("img");
+            image.className = "cart-shelf-cactus";
+            image.src = product.image;
+            image.alt = ""; // Link's aria-label supplies its accessible name.
+            image.loading = "lazy";
+
+            link.append(label, image);
+            plantArea.appendChild(link);
+        });
+
+        shelves.appendChild(shelf);
+    }
+}
+
+// Only rebuild the shelves when crossing a responsive breakpoint.
+// This leaves the order summary untouched during a window resize.
+window.addEventListener("resize", () => {
+    if (cachedShelfLines && getShelfCapacity() !== lastShelfCapacity) {
+        renderCartShelves(cachedShelfLines);
+    }
 });
 
-// a quantity box on the cart page was changed
-document.addEventListener('change', async (event) => {
-  if (event.target.matches('[data-qty]')) {
-    const id = event.target.dataset.qty;
-    const qty = parseInt(event.target.value, 10);
-    if (qty > 0) {
-      setQuantity(id, qty);
-    } else {
-      removeFromCart(id);
+/* =========================================
+   RENDER CART PAGE
+========================================= */
+
+let productRequest = null;
+let cartRenderVersion = 0;
+
+function loadProducts() {
+    if (!productRequest) {
+        productRequest = fetch("/api/products")
+            .then(response => {
+                if (!response.ok) throw new Error("Products could not be loaded");
+                return response.json();
+            })
+            .then(products => {
+                if (!Array.isArray(products)) {
+                    throw new Error("Unexpected products response");
+                }
+                return products;
+            })
+            .catch(error => {
+                productRequest = null; // Allow retry after a failed request.
+                throw error;
+            });
     }
-    await renderCart();
-    // redrawing the cart replaces the box, so put keyboard focus back on it
-    const box = document.getElementById('qty-' + id);
-    if (box) box.focus();
-  }
+
+    return productRequest;
+}
+
+async function renderCartPage() {
+    if (!document.getElementById("cart-shelves")) return;
+
+    const version = ++cartRenderVersion;
+    const error = document.getElementById("cart-error");
+
+    try {
+        const products = await loadProducts();
+        if (version !== cartRenderVersion) return;
+
+        const byId = new Map(
+            products.map(product => [String(product.id), product])
+        );
+
+        // Match stored cart IDs with the latest products from Express.
+        const lines = readCart()
+            .map(item => ({ ...item, product: byId.get(item.id) }))
+            .filter(item => item.product);
+
+        const count = lines.reduce(
+            (sum, item) => sum + item.quantity,
+            0
+        );
+
+        const total = lines.reduce(
+            (sum, item) => sum + Number(item.product.price) * item.quantity,
+            0
+        );
+
+        // Responsive shelves: 4 desktop, 3 tablet, 2 phone.
+        renderCartShelves(lines);
+
+        // Right-hand order summary.
+        document.getElementById("cart-lines").innerHTML = lines.map(
+            ({ id, quantity, product }) => `
+                <div class="cart-line">
+                    <img
+                        class="cart-line-image"
+                        src="${safe(product.image)}"
+                        alt=""
+                    >
+
+                    <div class="cart-line-body">
+                        <a
+                            href="/product/${encodeURIComponent(id)}"
+                            class="cart-line-name"
+                        >${safe(product.name)}</a>
+
+                        <div class="cart-line-price">
+                            ${euro(product.price)} each
+                        </div>
+
+                        <div class="cart-line-actions">
+                            <div class="cart-stepper">
+                                <button
+                                    type="button"
+                                    data-cart-action="minus"
+                                    data-id="${safe(id)}"
+                                    aria-label="Remove one ${safe(product.name)}"
+                                >−</button>
+
+                                <span>${quantity}</span>
+
+                                <button
+                                    type="button"
+                                    data-cart-action="plus"
+                                    data-id="${safe(id)}"
+                                    aria-label="Add one ${safe(product.name)}"
+                                    ${quantity >= MAX_QUANTITY ? "disabled" : ""}
+                                >+</button>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="cart-remove"
+                                data-cart-action="remove"
+                                data-id="${safe(id)}"
+                            >Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `
+        ).join("");
+
+        document.getElementById("cart-subtotal").textContent = euro(total);
+        document.getElementById("cart-count-label").textContent =
+            `${count} ${count === 1 ? "cactus" : "cactuses"}`;
+        document.getElementById("cart-clear").disabled = count === 0;
+        document.getElementById("cart-empty").hidden = count > 0;
+
+        if (error) error.hidden = true;
+    } catch (err) {
+        if (version !== cartRenderVersion) return;
+
+        if (error) {
+            error.textContent = "Couldn't load your cactuses. Please refresh the page.";
+            error.hidden = false;
+        }
+        console.error("Cart rendering failed:", err);
+    }
+}
+
+/* =========================================
+   PRODUCT PAGE — BUY NOW
+========================================= */
+
+document.addEventListener("submit", event => {
+    const form = event.target.closest(".product-buy-form");
+    if (!form) return;
+
+    event.preventDefault();
+
+    const id = form.elements.namedItem("productId")?.value;
+    const quantity = Number(form.elements.namedItem("quantity")?.value);
+
+    if (
+        !id ||
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        quantity > MAX_QUANTITY
+    ) return;
+
+    try {
+        addToCart(id, quantity);
+        window.location.assign("/cart");
+    } catch {
+        alert("Could not save the cart. Check browser storage.");
+    }
 });
 
-// when the page first loads
-updateCartCount();
-if (document.getElementById('cart-items')) {
-  renderCart();
+/* =========================================
+   ADD TO CART + CART PAGE BUTTONS
+========================================= */
+
+document.addEventListener("click", event => {
+    // Shop cards and product-page Add to Cart buttons.
+    const addButton = event.target.closest("[data-add-to-cart]");
+
+    if (addButton) {
+        event.preventDefault();
+        const id = addButton.dataset.addToCart;
+        if (!id) return;
+
+        // Product-page Add to Cart respects the chosen quantity.
+        const form = addButton.closest(".product-buy-form");
+        const quantityInput = form?.elements.namedItem("quantity");
+        const quantity = quantityInput ? Number(quantityInput.value) : 1;
+
+        if (
+            !Number.isInteger(quantity) ||
+            quantity < 1 ||
+            quantity > MAX_QUANTITY
+        ) return;
+
+        try {
+            addToCart(id, quantity);
+
+            const message =
+                addButton.parentElement?.querySelector("[data-cart-message]") ||
+                addButton.closest("article")?.querySelector("[data-cart-message]");
+
+            if (message) {
+                const name = addButton.closest("article")
+                    ?.querySelector("h1, h2, h3")
+                    ?.textContent?.trim() || "Cactus";
+
+                message.textContent = `${name} added to your cart.`;
+            }
+        } catch {
+            alert("Could not save the cart. Check browser storage.");
+        }
+
+        return;
+    }
+
+    // Clear all products.
+    const clearButton = event.target.closest("#cart-clear");
+    if (clearButton) {
+        try {
+            saveCart([]);
+            renderCartPage();
+        } catch {
+            alert("Could not clear the cart. Check browser storage.");
+        }
+        return;
+    }
+
+    // Increase, decrease or remove one product in the cart.
+    const button = event.target.closest("[data-cart-action]");
+    if (!button) return;
+
+    const id = button.dataset.id;
+    const action = button.dataset.cartAction;
+    if (!id || !["minus", "plus", "remove"].includes(action)) return;
+
+    const current = readCart().find(item => item.id === id)?.quantity || 0;
+    const next = action === "remove"
+        ? 0
+        : current + (action === "plus" ? 1 : -1);
+
+    try {
+        setQuantity(id, next);
+        renderCartPage();
+    } catch {
+        alert("Could not update the cart. Check browser storage.");
+    }
+});
+
+/* =========================================
+   INITIALISE CART
+========================================= */
+
+function initialiseCart() {
+    updateCartBadge();
+    renderCartPage();
 }
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialiseCart);
+} else {
+    initialiseCart();
+}
+
+// Update when another browser tab changes the cart.
+window.addEventListener("storage", event => {
+    if (event.key === CART_KEY) {
+        updateCartBadge();
+        renderCartPage();
+    }
+});

@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const path = require("path");
@@ -8,11 +7,9 @@ const session = require("express-session");
 
 const passport = require("./config/passport");
 const authRoutes = require("./routes/auth");
-
 const products = require("./data/products.json");
 
 const app = express();
-
 const PORT = process.env.PORT || 3000;
 
 
@@ -20,99 +17,54 @@ const PORT = process.env.PORT || 3000;
    HANDLEBARS CONFIGURATION
 ========================================= */
 
-app.engine(
-    "hbs",
-    exphbs.engine({
-        extname: ".hbs",
+app.engine("hbs", exphbs.engine({
+    extname: ".hbs",
+    defaultLayout: "default",
+    layoutsDir: path.join(__dirname, "views/layouts"),
+    partialsDir: path.join(__dirname, "views/partials"),
 
-        defaultLayout: "default",
-
-        layoutsDir: path.join(
-            __dirname,
-            "views/layouts"
-        ),
-
-        partialsDir: path.join(
-            __dirname,
-            "views/partials"
-        ),
-
-        helpers: {
-            euro: (amount) =>
-                "€" + Number(amount).toFixed(2)
-        }
-    })
-);
+    helpers: {
+        euro: (amount) => "€" + Number(amount).toFixed(2)
+    }
+}));
 
 app.set("view engine", "hbs");
-
-app.set(
-    "views",
-    path.join(__dirname, "views")
-);
+app.set("views", path.join(__dirname, "views"));
 
 
 /* =========================================
    STATIC FILES
 ========================================= */
 
-app.use(
-    express.static(
-        path.join(__dirname, "public")
-    )
-);
+app.use(express.static(path.join(__dirname, "public")));
 
 
 /* =========================================
-   SESSION CONFIGURATION
+   SESSION AND AUTHENTICATION
 ========================================= */
 
-app.use(
-    session({
-        secret: process.env.SESSION_SECRET,
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
 
-        resave: false,
-
-        saveUninitialized: false,
-
-        cookie: {
-            httpOnly: true,
-            sameSite: "lax",
-
-            secure:
-                process.env.NODE_ENV === "production",
-
-            maxAge: 24 * 60 * 60 * 1000
-        }
-    })
-);
-
-
-/* =========================================
-   PASSPORT AUTHENTICATION
-========================================= */
+    cookie: {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        maxAge: 24 * 60 * 60 * 1000
+    }
+}));
 
 app.use(passport.initialize());
 app.use(passport.session());
 
-
-/* =========================================
-   AUTHENTICATION ROUTES
-========================================= */
-
 app.use("/auth", authRoutes);
 
-
-/* =========================================
-   USER AVAILABLE IN ALL TEMPLATES
-========================================= */
-
+// Make the logged-in user available in all templates.
 app.use((req, res, next) => {
-
     res.locals.user = req.user || null;
-
     next();
-
 });
 
 
@@ -121,21 +73,24 @@ app.use((req, res, next) => {
 ========================================= */
 
 app.get("/", (req, res) => {
-
     res.render("pages/index", {
-
-        head: {
-            title: "Home | CactuShop"
-        },
-
-        state: {
-            home: true
-        },
-
+        head: { title: "Home | CactuShop" },
+        state: { home: true },
         pageCss: "home.css"
-
     });
+});
 
+
+/* =========================================
+   ABOUT US PAGE
+========================================= */
+
+app.get("/about", (req, res) => {
+    res.render("pages/about", {
+        head: { title: "About Us | CactuShop" },
+        state: { about: true },
+        pageCss: "about.css"
+    });
 });
 
 
@@ -144,68 +99,36 @@ app.get("/", (req, res) => {
 ========================================= */
 
 app.get("/shop", (req, res) => {
+    const categoryNames = ["Tall", "Round", "Sharp", "Columnar"];
+    const requestedCategory = req.query.category;
 
-    const categoryNames = [
-        "Tall",
-        "Round",
-        "Sharp",
-        "Columnar"
-    ];
+    // Check whether the selected category exists.
+    const selectedCategory = categoryNames.includes(requestedCategory)
+        ? requestedCategory
+        : "";
 
-    const requestedCategory =
-        req.query.category;
+    // Show filtered products or all products.
+    const filteredProducts = selectedCategory
+        ? products.filter(product => product.category === selectedCategory)
+        : products;
 
-    const selectedCategory =
-        categoryNames.includes(requestedCategory)
-            ? requestedCategory
-            : "";
-
-    const filteredProducts =
-        selectedCategory
-            ? products.filter(
-                product =>
-                    product.category === selectedCategory
-            )
-            : products;
-
+    // Prepare category links for the template.
     const categories = categoryNames.map(name => ({
         name: name,
-
-        url:
-            "/shop?category=" +
-            encodeURIComponent(name),
-
-        active:
-            name === selectedCategory
+        url: "/shop?category=" + encodeURIComponent(name),
+        active: name === selectedCategory
     }));
 
     res.render("pages/shop", {
-
-        head: {
-            title: "Shop | CactuShop"
-        },
-
-        state: {
-            shop: true
-        },
-
+        head: { title: "Shop | CactuShop" },
+        state: { shop: true },
         pageCss: "shop.css",
 
         products: filteredProducts,
-
         categories: categories,
-
         selectedCategory: selectedCategory
-
     });
-
 });
-
-
-
-/* =========================================
-   USER PROFILE
-========================================= */
 
 
 /* =========================================
@@ -213,7 +136,6 @@ app.get("/shop", (req, res) => {
 ========================================= */
 
 app.get("/product/:id", (req, res) => {
-
     const product = products.find(
         item => String(item.id) === String(req.params.id)
     );
@@ -223,23 +145,12 @@ app.get("/product/:id", (req, res) => {
     }
 
     res.render("pages/product", {
-
-        head: {
-            title: product.name + " | CactuShop"
-        },
-
-        state: {
-            product: true
-        },
-
+        head: { title: product.name + " | CactuShop" },
+        state: { product: true },
         pageCss: "product.css",
-
         product: product
-
     });
-
 });
-
 
 
 /* =========================================
@@ -247,19 +158,11 @@ app.get("/product/:id", (req, res) => {
 ========================================= */
 
 app.get("/cart", (req, res) => {
-
     res.render("pages/cart", {
-
-        head: {
-            title: "Cart | CactuShop"
-        },
-
-        state: {
-            cart: true
-        }
-
+        head: { title: "Cart | CactuShop" },
+        state: { cart: true },
+        pageCss: "cart.css"
     });
-
 });
 
 
@@ -268,19 +171,10 @@ app.get("/cart", (req, res) => {
 ========================================= */
 
 app.get("/contact", (req, res) => {
-
     res.render("pages/contact", {
-
-        head: {
-            title: "Contact | CactuShop"
-        },
-
-        state: {
-            contact: true
-        }
-
+        head: { title: "Contact | CactuShop" },
+        state: { contact: true }
     });
-
 });
 
 
@@ -289,9 +183,7 @@ app.get("/contact", (req, res) => {
 ========================================= */
 
 app.get("/api/products", (req, res) => {
-
     res.json(products);
-
 });
 
 
@@ -300,15 +192,9 @@ app.get("/api/products", (req, res) => {
 ========================================= */
 
 app.use((req, res) => {
-
     res.status(404).render("pages/404", {
-
-        head: {
-            title: "Page Not Found | CactuShop"
-        }
-
+        head: { title: "Page Not Found | CactuShop" }
     });
-
 });
 
 
@@ -317,9 +203,5 @@ app.use((req, res) => {
 ========================================= */
 
 app.listen(PORT, () => {
-
-    console.log(
-        `CactuShop running at http://localhost:${PORT}`
-    );
-
+    console.log(`CactuShop running at http://localhost:${PORT}`);
 });

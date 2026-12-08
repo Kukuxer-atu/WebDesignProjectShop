@@ -1,18 +1,33 @@
 /* =========================================
-   CACTUSHOP — GLOBAL STYLES
-   Shared across Home, Shop and other pages.
+   CACTUSHOP - GLOBAL STYLES
 ========================================= */
 
-/* Brand colours used throughout the site. */
+/* COLOURS, FONTS AND SPACING */
+
 :root {
     --green: #245D3A;
     --medium-green: #397C50;
     --light-green: #EEF4E9;
+
     --pink: #EA8DA8;
     --light-pink: #FCE9EF;
+
     --cream: #FBFAF5;
     --white: #FFFFFF;
+
     --text-color: #263D2D;
+    --muted-green: #588265;
+    --muted-text: #718476;
+
+    --body-font: Arial, Helvetica, sans-serif;
+    --heading-font: Georgia, "Times New Roman", serif;
+
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    --transition: 0.2s ease;
 }
 
 /* =========================================
@@ -22,9 +37,9 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: var(--white);
+    background: var(--white);
     color: var(--text-color);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--body-font);
 }
 
 a {
@@ -32,12 +47,25 @@ a {
     text-decoration: none;
 }
 
-a:hover { color: var(--medium-green); }
+a:hover {
+    color: var(--medium-green);
+}
 
-h1, h2, h3, h4, h5, h6 { color: var(--green); }
-img { max-width: 100%; }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--green);
+}
 
-/* Visible keyboard focus for links and buttons. */
+img {
+    max-width: 100%;
+}
+
+/* Keyboard focus */
+
 a:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--pink);
@@ -45,12 +73,11 @@ button:focus-visible {
 }
 
 /* =========================================
-   HEADER AND NAVIGATION ICONS
+   HEADER AND NAVIGATION
 ========================================= */
 
-/* White header with no divider underneath. */
 .site-header {
-    background-color: var(--white);
+    background: var(--white);
     border: none;
     box-shadow: none;
 }
@@ -62,41 +89,42 @@ button:focus-visible {
     font-size: 40px;
     line-height: 1;
     padding: 0;
-    transition: color 0.2s ease;
+    transition: color var(--transition);
 }
 
-.hamburger-btn:hover { color: var(--medium-green); }
+.hamburger-btn:hover {
+    color: var(--medium-green);
+}
 
-/* Shared circular style for search, profile and cart. */
+/* Search, profile and cart icons */
+
 .round-icon {
     width: 56px;
     height: 56px;
-    min-width: 56px;
-    min-height: 56px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     padding: 0;
-    box-sizing: border-box;
-    background-color: var(--green);
+    background: var(--green);
     color: var(--white);
     border: none;
     border-radius: 50%;
     font-size: 25px;
     line-height: 1;
-    text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: background-color var(--transition),
+        transform var(--transition);
 }
 
 .round-icon:hover {
-    background-color: var(--medium-green);
+    background: var(--medium-green);
     color: var(--white);
     transform: scale(1.05);
 }
 
-/* Small pink badge on the cart icon. */
+/* Cart badge */
+
 .cart-count {
     position: absolute;
     top: -5px;
@@ -107,7 +135,7 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--pink);
+    background: var(--pink);
     color: var(--green);
     border-radius: 50%;
     font-size: 12px;
@@ -115,38 +143,40 @@ button:focus-visible {
 }
 
 /* =========================================
-   BOOTSTRAP OFFCANVAS SIDEBAR
+   SIDEBAR MENU
 ========================================= */
 
-.offcanvas { background-color: var(--white); }
+.offcanvas {
+    background: var(--white);
+}
 
 .offcanvas-title {
-    color: var(--green);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--heading-font);
     font-size: 26px;
     font-weight: bold;
 }
 
-/* Sidebar links are full-width tap targets. */
 .offcanvas-body nav a {
     display: block;
     padding: 12px 15px;
     color: var(--green);
     font-size: 17px;
     font-weight: 500;
-    text-decoration: none;
     border-radius: 12px;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color var(--transition),
+        color var(--transition);
+}
+
+.offcanvas-body nav a:hover,
+.offcanvas-body nav a.active {
+    background: var(--light-green);
 }
 
 .offcanvas-body nav a:hover {
-    background-color: var(--light-green);
     color: var(--medium-green);
 }
 
-/* Highlights the page currently selected in the menu. */
 .offcanvas-body nav a.active {
-    background-color: var(--light-green);
     color: var(--green);
     font-weight: bold;
 }
@@ -156,11 +186,103 @@ button:focus-visible {
     box-shadow: none;
 }
 
-/* Profile dropdown menu. */
 .dropdown-menu {
     border: 1px solid var(--light-green);
     border-radius: 15px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================
+   CACTUSHOP LOGO
+========================================= */
+
+.cactushop-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--heading-font);
+    font-size: clamp(42px, 7vw, 100px);
+    font-weight: bold;
+    letter-spacing: -2px;
+    line-height: 1;
+    color: var(--green);
+    white-space: nowrap;
+}
+
+.cactushop-logo:hover {
+    color: var(--green);
+}
+
+.logo-cactus {
+    display: block;
+    width: 0.7em;
+    height: 0.9em;
+    object-fit: contain;
+    margin: 0 -0.04em;
+}
+
+/* =========================================
+   SHARED SHOP BUTTON
+========================================= */
+
+.shop-now-btn {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.shop-now-btn:hover {
+    background: var(--medium-green);
+    border-color: var(--medium-green);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.shop-now-btn:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   WHY CHOOSE US
+========================================= */
+
+.why-us-section {
+    width: 100%;
+}
+
+.why-us-title {
+    font-family: var(--heading-font);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.benefit-card {
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.benefit-icon {
+    display: inline-block;
+    color: var(--pink);
+    font-size: 38px;
+    line-height: 1;
+}
+
+.benefit-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.benefit-description {
+    color: var(--muted-green);
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 /* =========================================
@@ -171,7 +293,7 @@ button:focus-visible {
     position: relative;
     margin-top: auto;
     padding: 0;
-    background-color: var(--cream);
+    background: var(--cream);
     border-top: 1px solid var(--light-green);
     text-align: center;
     overflow: hidden;
@@ -179,14 +301,20 @@ button:focus-visible {
 
 .footer-name {
     color: var(--green);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--heading-font);
     font-size: 21px;
 }
 
-.footer-tagline { color: #588265; font-size: 14px; }
-.footer-copyright { color: #718476; font-size: 12px; }
+.footer-tagline {
+    color: var(--muted-green);
+    font-size: 14px;
+}
 
-/* Decorative cactus stays in the footer's bottom-right corner. */
+.footer-copyright {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
 .footer-cactus {
     position: absolute;
     width: 85px;
@@ -198,69 +326,66 @@ button:focus-visible {
 }
 
 /* =========================================
-   SHARED CACTUSHOP LOGO
+   TABLET (577-991px)
 ========================================= */
 
-/* Text wordmark with the cactus image replacing the letter “o”. */
-.cactushop-logo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(42px, 7vw, 100px);
-    font-weight: bold;
-    letter-spacing: -2px;
-    line-height: 1;
-    color: #245D3A;
-    white-space: nowrap;
-}
-
-.cactushop-logo:hover { color: #245D3A; }
-
-.logo-cactus {
-    display: block;
-    width: 0.7em;
-    height: 0.9em;
-    object-fit: contain;
-    margin-left: -0.04em;
-    margin-right: -0.04em;
-}
-
-/* =========================================
-   RESPONSIVE STYLES
-========================================= */
-
-/* Tablet: slightly smaller header controls (577–991px). */
 @media (min-width: 577px) and (max-width: 991px) {
+
     .round-icon {
         width: 49px;
         height: 49px;
-        min-width: 49px;
-        min-height: 49px;
         font-size: 22px;
     }
 
-    .hamburger-btn { font-size: 36px; }
+    .hamburger-btn {
+        font-size: 36px;
+    }
 }
 
-/* Tablet and mobile: scale down the decorative footer cactus. */
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
 @media (max-width: 991px) {
+
     .footer-cactus {
         width: 70px;
         height: 85px;
         right: 10px;
     }
+
+    .why-us-title {
+        font-size: 26px;
+    }
+
+    .benefit-icon {
+        font-size: 32px;
+    }
+
+    .benefit-title {
+        font-size: 16px;
+    }
+
+    .benefit-description {
+        font-size: 12px;
+    }
 }
 
-/* Mobile: compact header, sidebar, footer and wordmark (≤576px). */
+/* =========================================
+   MOBILE (576px and below)
+========================================= */
+
 @media (max-width: 576px) {
-    .hamburger-btn { font-size: 32px; }
+
+    /* Header */
+
+    .hamburger-btn {
+        font-size: 32px;
+    }
 
     .round-icon {
         width: 43px;
         height: 43px;
-        min-width: 43px;
-        min-height: 43px;
         font-size: 19px;
     }
 
@@ -270,18 +395,68 @@ button:focus-visible {
         font-size: 10px;
     }
 
-    .offcanvas-title { font-size: 23px; }
-    .offcanvas-body nav a { font-size: 16px; }
+    /* Sidebar */
 
-    /* Leaves space for the cactus beside the footer text. */
-    .site-footer .container {
-        padding-left: 65px;
-        padding-right: 65px;
+    .offcanvas-title {
+        font-size: 23px;
     }
 
-    .footer-name { font-size: 18px; }
-    .footer-tagline { font-size: 12px; }
-    .footer-copyright { font-size: 10px; }
+    .offcanvas-body nav a {
+        font-size: 16px;
+    }
+
+    /* Logo */
+
+    .cactushop-logo {
+        font-size: clamp(35px, 9vw, 52px);
+        letter-spacing: -1px;
+    }
+
+    /* Shop button */
+
+    .shop-now-btn {
+        font-size: 14px;
+    }
+
+    /* Why Choose Us */
+
+    .why-us-title {
+        font-size: 24px;
+    }
+
+    .benefit-card {
+        padding: 10px 4px;
+    }
+
+    .benefit-icon {
+        font-size: 27px;
+    }
+
+    .benefit-title {
+        font-size: 13px;
+    }
+
+    .benefit-description {
+        font-size: 11px;
+    }
+
+    /* Footer */
+
+    .site-footer .container {
+        padding-inline: 65px;
+    }
+
+    .footer-name {
+        font-size: 18px;
+    }
+
+    .footer-tagline {
+        font-size: 12px;
+    }
+
+    .footer-copyright {
+        font-size: 10px;
+    }
 
     .footer-cactus {
         width: 55px;
@@ -289,22 +464,23 @@ button:focus-visible {
         right: 5px;
         bottom: -5px;
     }
-
-    .cactushop-logo {
-        font-size: clamp(35px, 9vw, 52px);
-        letter-spacing: -1px;
-    }
 }
 
 /* =========================================
-   ACCESSIBILITY
+   ACCESSIBILITY - REDUCED MOTION
 ========================================= */
 
-/* Remove nonessential motion when requested in device settings. */
 @media (prefers-reduced-motion: reduce) {
+
     .hamburger-btn,
     .round-icon,
-    .offcanvas-body nav a {
+    .offcanvas-body nav a,
+    .shop-now-btn {
         transition: none;
+    }
+
+    .round-icon:hover,
+    .shop-now-btn:hover {
+        transform: none;
     }
 }

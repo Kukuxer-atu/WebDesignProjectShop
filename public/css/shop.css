@@ -1,305 +1,536 @@
+
 /* =========================================
    CACTUSHOP — SHOP PAGE
+   Colours and shared styles: styles.css
 ========================================= */
+
+/* Main shop container */
 .shop-page {
-    --shop-green: #245D3A;
-    --shop-light-green: #EEF4E9;
-    --shop-pink: #EA8DA8;
-    --shop-cream: #FBFAF5;
-    --shop-white: #FFFFFF;
-    --shop-text: #263D2D;
     width: 100%;
     max-width: 1550px;
     margin: 0 auto;
     padding-bottom: 70px;
-    color: var(--shop-text);
 }
 
-/* Hero and category filters */
-.shop-page .shop-hero { padding-top: 30px; padding-bottom: 30px; text-align: center; }
-.shop-page .cactushop-logo { font-size: clamp(40px, 6vw, 80px); }
-.shop-page .shop-title {
-    color: var(--shop-green);
+/* =========================================
+   SHOP HERO
+========================================= */
+
+.shop-page .shop-hero {
+    padding: 30px 0;
+    text-align: center;
+}
+
+.shop-page .cactushop-logo {
+    font-size: clamp(40px, 6vw, 80px);
+}
+
+.shop-title {
     font-size: clamp(22px, 2.5vw, 28px);
     font-weight: 700;
-    margin-top: 20px;
-    margin-bottom: 8px;
+    margin: 20px 0 8px;
 }
-.shop-page .shop-subtitle { color: #718674; font-size: 14px; font-weight: 400; margin: 0; }
-.shop-page .shop-filters {
+
+.shop-subtitle {
+    color: var(--medium-green);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* =========================================
+   CATEGORY FILTERS
+========================================= */
+
+/* Category filter container */
+.shop-filters {
     margin-bottom: 25px;
     padding: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--white);
     border-radius: 25px;
-    background: rgba(238, 244, 233, 0.75);
-    box-shadow: 0 5px 20px rgba(36, 93, 58, 0.04);
+    background: var(--light-green);
 }
-.shop-page .shop-filter {
+
+/* Individual category */
+.shop-filter {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-width: 85px;
     padding: 10px 20px;
-    color: var(--shop-green);
-    text-decoration: none;
+    border: 1px solid var(--light-green);
+    border-radius: 50px;
+    background: var(--white);
+    color: var(--green);
     font-size: 14px;
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    border-radius: 50px;
-    box-shadow: 0 3px 10px rgba(36, 93, 58, 0.05);
-    transition: all 0.2s ease;
 }
-.shop-page .shop-filter:hover {
-    color: var(--shop-green);
-    background: var(--shop-light-green);
-    transform: translateY(-2px);
-}
-.shop-page .shop-filter.active {
-    color: var(--shop-white);
-    background: var(--shop-green);
-    border-color: var(--shop-green);
-    box-shadow: 0 5px 12px rgba(36, 93, 58, 0.18);
-}
-.shop-page .shop-products { margin-top: 5px; }
 
-/* Product cards */
-.shop-page .shop-card {
+/* Selected category */
+.shop-filter.active {
+    background: var(--green);
+    color: var(--white);
+    border-color: var(--green);
+}
+
+.shop-products {
+    margin-top: 5px;
+}
+
+/* =========================================
+   PRODUCT CARDS
+========================================= */
+
+/* Individual cactus card */
+.shop-card {
     display: flex;
     flex-direction: column;
     height: 100%;
     padding: 16px;
-    background: #FFFFFF;
-    border: 1px solid #E4EBE3;
+    border: 1px solid var(--light-green);
     border-radius: 22px;
-    box-shadow: 0 3px 12px rgba(36, 93, 58, 0.06);
+    background: var(--white);
+    box-shadow: 0 3px 12px rgba(36, 93, 58, .06);
     overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.shop-page .shop-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(36, 93, 58, 0.10); }
-.shop-page .shop-card-link { display: block; color: inherit; text-decoration: none; }
-.shop-page .shop-card-link:hover { color: inherit; }
-.shop-page .shop-card-content { display: flex; align-items: center; gap: 16px; }
-.shop-page .shop-card-image {
+
+/* Product link without hover effects */
+.shop-card-link,
+.shop-card-link:hover {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Image and information layout */
+.shop-card-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Cactus image background */
+.shop-card-image {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     width: 48%;
     height: 155px;
-    flex-shrink: 0;
     padding: 12px;
-    background: var(--shop-cream);
     border-radius: 17px;
+    background: var(--cream);
 }
-.shop-page .shop-card-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-/* Preserve current beige-box and cactus zoom levels */
-.shop-page .shop-card-image,
-.shop-page .shop-card-image img {
-    transform: scale(1);
-    transform-origin: center center;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+.shop-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
-.shop-page .shop-card:hover .shop-card-image { transform: scale(1.010); }
-.shop-page .shop-card:hover .shop-card-image img { transform: scale(1.111); }
-.shop-page .shop-card-details { flex: 1; min-width: 0; }
-.shop-page .shop-card-name {
-    color: var(--shop-text);
+
+/* Product information */
+.shop-card-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.shop-card-name {
+    margin: 0 0 12px;
+    color: var(--text-color);
     font-size: 14px;
     font-weight: 600;
     line-height: 1.4;
-    margin: 0 0 12px;
 }
-.shop-page .shop-card-price { color: var(--shop-green); font-size: 17px; font-weight: 700; margin: 0; }
-.shop-page .shop-card-bottom { margin-top: auto; padding-top: 14px; }
 
-/* Animated Add to Cart and quantity selector */
-.shop-page .shop-cart-action {
+.shop-card-price {
+    margin: 0;
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Keep cart controls at bottom of card */
+.shop-card-bottom {
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+/* =========================================
+   ADD TO CART — SMOOTH HOVER
+========================================= */
+
+/* Button and quantity selector in one row */
+.shop-cart-action {
     display: flex;
-    align-items: stretch;
+    align-items: center;
+    gap: 0;
     width: 100%;
     height: 44px;
-    overflow: hidden;
+    transition: gap .4s ease;
 }
-.shop-page .shop-quick-add {
+
+/* Pink button initially fills the whole row */
+.shop-quick-add {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 auto;
-    width: 100%;
-    height: 44px;
+    flex: 0 0 100%;
+    min-width: 0;
+    height: 100%;
     padding: 0 8px;
-    border: 1px solid #245D3A;
+    border: 0;
     border-radius: 50px;
-    background: linear-gradient(135deg, #397C50, #245D3A);
-    color: #FFFFFF;
-    font-size: 13px;
+    background: var(--pink);
+    color: var(--white);
+    font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
     overflow: hidden;
-    box-shadow: 0 3px 12px rgba(36, 93, 58, 0.15);
-    transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                background 0.25s ease, box-shadow 0.25s ease;
+
+    transition:
+        flex-basis .4s cubic-bezier(.22, 1, .36, 1),
+        background-color .25s ease;
 }
-.shop-page .shop-quick-add:not(:disabled):hover {
-    background: #397C50;
-    box-shadow: 0 5px 16px rgba(36, 93, 58, 0.22);
+
+/* Add to Cart label */
+.shop-add-label,
+.shop-added-label {
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }
-.shop-page .shop-quick-add:disabled { opacity: 1; cursor: default; }
-.shop-page .shop-add-label,
-.shop-page .shop-added-label { align-items: center; justify-content: center; gap: 6px; }
-.shop-page .shop-add-label { display: inline-flex; }
-.shop-page .shop-added-label { display: none; }
-.shop-page .shop-add-label i,
-.shop-page .shop-added-label i { font-size: 17px; }
-.shop-page .shop-card-bottom.is-added .shop-quick-add { width: 42%; }
-.shop-page .shop-card-bottom.is-added .shop-add-label { display: none; }
-.shop-page .shop-card-bottom.is-added .shop-added-label { display: inline-flex; }
-.shop-page .shop-qty-panel {
-    flex: 0 0 auto;
-    width: 0;
+
+.shop-add-label {
+    display: inline-flex;
+}
+
+.shop-added-label {
+    display: none;
+}
+
+/* Quantity selector starts hidden on desktop */
+.shop-qty-panel {
+    display: block;
+    flex: 0 0 0;
     min-width: 0;
     height: 44px;
-    margin-left: 0;
-    overflow: hidden;
-    opacity: 0;
-    background: transparent;
     border: 1px solid transparent;
     border-radius: 50px;
+    background: var(--light-green);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(12px);
     pointer-events: none;
-    transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                margin-left 0.38s ease, opacity 0.2s ease,
-                background 0.2s ease;
+
+    transition:
+        flex-basis .4s cubic-bezier(.22, 1, .36, 1),
+        opacity .3s ease,
+        transform .4s ease,
+        visibility 0s linear .4s;
 }
-.shop-page .shop-card-bottom.is-added .shop-qty-panel {
-    width: calc(58% - 8px);
-    margin-left: 8px;
-    opacity: 1;
-    background: linear-gradient(135deg, #E7F3E7, #D6EAD9);
-    border-color: #A8CFB0;
-    pointer-events: auto;
+
+/* Reveal quantity gently when hovering */
+@media (hover: hover) and (pointer: fine) {
+
+    .shop-card:hover .shop-cart-action,
+    .shop-card:focus-within .shop-cart-action {
+        gap: 8px;
+    }
+
+    /* Make room for quantity controls */
+    .shop-card:hover .shop-quick-add,
+    .shop-card:focus-within .shop-quick-add {
+        flex-basis: 46%;
+        font-size: 12px;
+    }
+
+    /* Slide the quantity selector into view */
+    .shop-card:hover .shop-qty-panel,
+    .shop-card:focus-within .shop-qty-panel {
+        flex-basis: calc(54% - 8px);
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+        pointer-events: auto;
+        border-color: var(--medium-green);
+
+        transition:
+            flex-basis .4s cubic-bezier(.22, 1, .36, 1),
+            opacity .3s ease,
+            transform .4s ease,
+            visibility 0s;
+    }
 }
-.shop-page .shop-qty-inner {
+
+/* =========================================
+   QUANTITY CONTROLS
+========================================= */
+
+/* Minus — number — plus */
+.shop-qty-inner {
     display: grid;
-    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
     align-items: center;
-    gap: 2px;
     width: 100%;
     height: 100%;
     padding: 4px;
 }
-.shop-page .shop-qty-btn {
+
+/* Plus and minus buttons */
+.shop-qty-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.88);
-    color: #245D3A;
-    font-size: 18px;
+    border: 0;
+    border-radius: 50px;
+    background: var(--white);
+    color: var(--green);
     cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
 }
-.shop-page .shop-qty-btn:hover { background: #FFFFFF; transform: scale(1.07); }
-.shop-page .shop-qty-btn:active { transform: scale(0.94); }
-.shop-page .shop-qty-input {
-    display: block;
+
+/* Editable quantity */
+.shop-qty-input {
     width: 100%;
     min-width: 0;
-    height: 32px;
-    padding: 0 2px;
-    border: none;
-    outline: none;
+    height: 30px;
+    padding: 0;
+    border: 0;
     background: transparent;
-    color: #245D3A;
+    color: var(--green);
     text-align: center;
     font-size: 16px;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
     appearance: textfield;
     -moz-appearance: textfield;
 }
-.shop-page .shop-qty-input::-webkit-inner-spin-button,
-.shop-page .shop-qty-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.shop-page .shop-qty-input:focus { background: rgba(255, 255, 255, 0.65); border-radius: 8px; }
-.shop-page .shop-quick-add:focus-visible,
-.shop-page .shop-qty-btn:focus-visible,
-.shop-page .shop-qty-input:focus-visible { outline: 3px solid #EA8DA8; outline-offset: 2px; }
-.shop-page .shop-filter:focus-visible { outline: 3px solid var(--shop-pink); outline-offset: 3px; }
 
-/* Responsive layout */
+/* Remove native number arrows */
+.shop-qty-input::-webkit-inner-spin-button,
+.shop-qty-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Green input focus instead of pink line */
+.shop-qty-input:focus,
+.shop-qty-input:focus-visible {
+    outline: none;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--medium-green);
+}
+
+/* No separate hover animation on the buttons */
+.shop-quick-add:hover,
+.shop-qty-btn:hover {
+    box-shadow: none;
+    filter: none;
+}
+
+/* =========================================
+   ADDED TO CART ANIMATION
+========================================= */
+
+/* Button briefly turns green */
+.shop-quick-add.is-confirmed {
+    background: var(--medium-green);
+    animation: addPulse .4s ease;
+}
+
+/* Show Added! with a checkmark */
+.shop-quick-add.is-confirmed .shop-add-label {
+    display: none;
+}
+
+.shop-quick-add.is-confirmed .shop-added-label {
+    display: inline-flex;
+}
+
+/* Small success pulse */
+@keyframes addPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* =========================================
+   TABLET — 576px TO 991px
+========================================= */
 
 @media (min-width: 576px) and (max-width: 991.98px) {
-    .shop-page .shop-card-content { flex-direction: column; align-items: stretch; gap: 14px; }
-    .shop-page .shop-card-image { width: 100%; height: 180px; }
-    .shop-page .shop-card-price { font-size: 16px; }
+
+    /* Image above product information */
+    .shop-card-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .shop-card-image {
+        width: 100%;
+        height: 180px;
+    }
+
+    .shop-card-price {
+        font-size: 16px;
+    }
+
+    /* Compact cart controls */
+    .shop-quick-add {
+        font-size: 12px;
+    }
 }
+
+/* =========================================
+   MOBILE — UP TO 575px
+========================================= */
 
 @media (max-width: 575.98px) {
-    .shop-page { padding-bottom: 40px; }
-    .shop-page .shop-hero { padding-top: 20px; padding-bottom: 20px; }
-    .shop-page .cactushop-logo { font-size: clamp(35px, 9vw, 48px); letter-spacing: -1px; }
-    .shop-page .shop-title { font-size: 21px; margin-top: 15px; }
-    .shop-page .shop-subtitle { font-size: 12px; }
-    .shop-page .shop-filters { padding: 12px 8px; gap: 8px !important; border-radius: 18px; }
-    .shop-page .shop-filter { min-width: 0; padding: 8px 13px; font-size: 12px; }
-    .shop-page .shop-card { padding: 10px; border-radius: 17px; }
-    .shop-page .shop-card-content { flex-direction: column; align-items: stretch; gap: 10px; }
-    .shop-page .shop-card-image { width: 100%; height: 135px; padding: 8px; border-radius: 13px; }
-    .shop-page .shop-card-name { font-size: 12px; line-height: 1.3; margin-bottom: 7px; }
-    .shop-page .shop-card-price { font-size: 15px; }
-    .shop-page .shop-card-bottom { padding-top: 12px; }
-    .shop-page .shop-cart-action,
-    .shop-page .shop-quick-add,
-    .shop-page .shop-qty-panel { height: 40px; }
-    .shop-page .shop-quick-add { font-size: 11px; padding: 0 5px; }
-    .shop-page .shop-card-bottom.is-added .shop-quick-add { width: 42px; }
-    .shop-page .shop-card-bottom.is-added .shop-added-label { font-size: 0; }
-    .shop-page .shop-card-bottom.is-added .shop-added-label i { font-size: 18px; }
-    .shop-page .shop-card-bottom.is-added .shop-qty-panel { width: calc(100% - 48px); margin-left: 6px; }
-    .shop-page .shop-qty-inner { grid-template-columns: 24px minmax(0, 1fr) 24px; gap: 0; padding: 3px; }
-    .shop-page .shop-qty-btn { width: 24px; height: 30px; font-size: 15px; }
-    .shop-page .shop-qty-input { height: 30px; font-size: 14px; }
+
+    .shop-page {
+        padding-bottom: 40px;
+    }
+
+    /* Smaller hero */
+    .shop-page .shop-hero {
+        padding: 20px 0;
+    }
+
+    .shop-page .cactushop-logo {
+        font-size: clamp(35px, 9vw, 48px);
+        letter-spacing: -1px;
+    }
+
+    .shop-title {
+        font-size: 21px;
+        margin-top: 15px;
+    }
+
+    .shop-subtitle {
+        font-size: 12px;
+    }
+
+    /* Compact category filters */
+    .shop-filters {
+        padding: 12px 8px;
+        gap: 8px !important;
+        border-radius: 18px;
+    }
+
+    .shop-filter {
+        min-width: 0;
+        padding: 8px 13px;
+        font-size: 12px;
+    }
+
+    /* Two product cards per row */
+    .shop-card {
+        padding: 10px;
+        border-radius: 17px;
+    }
+
+    .shop-card-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .shop-card-image {
+        width: 100%;
+        height: 135px;
+        padding: 8px;
+        border-radius: 13px;
+    }
+
+    .shop-card-name {
+        font-size: 12px;
+        margin-bottom: 7px;
+    }
+
+    .shop-card-price {
+        font-size: 15px;
+    }
+
+    .shop-card-bottom {
+        padding-top: 12px;
+    }
+
+    /* Smaller purchase controls */
+    .shop-cart-action,
+    .shop-qty-panel {
+        height: 40px;
+    }
+
+    .shop-quick-add {
+        padding: 0 5px;
+        font-size: 11px;
+    }
+
+    .shop-qty-inner {
+        grid-template-columns: 24px minmax(0, 1fr) 24px;
+        padding: 3px;
+    }
+
+    .shop-qty-btn {
+        width: 24px;
+        height: 30px;
+        font-size: 15px;
+    }
+
+    .shop-qty-input {
+        height: 30px;
+        font-size: 14px;
+    }
 }
 
-/* Desktop hover reveals quantity controls; keyboard focus does too */
+/* =========================================
+   TOUCHSCREENS — NO HOVER
+========================================= */
 
-@media (hover: hover) and (pointer: fine) {
-    .shop-page .shop-card-bottom.is-added .shop-quick-add { width: 100%; }
-    .shop-page .shop-card-bottom.is-added .shop-qty-panel {
-        width: 0;
-        margin-left: 0;
-        opacity: 0;
-        pointer-events: none;
-        border-color: transparent;
+@media (hover: none) {
+
+    /* Keep both controls visible on touch devices */
+    .shop-cart-action {
+        flex-direction: column-reverse;
+        gap: 8px;
+        height: auto;
     }
-    .shop-page .shop-card:hover .shop-card-bottom.is-added .shop-quick-add,
-    .shop-page .shop-card:focus-within .shop-card-bottom.is-added .shop-quick-add {
-        width: 42%;
+
+    .shop-quick-add,
+    .shop-qty-panel {
+        flex: none;
+        width: 100%;
+        height: 40px;
     }
-    .shop-page .shop-card:hover .shop-card-bottom.is-added .shop-qty-panel,
-    .shop-page .shop-card:focus-within .shop-card-bottom.is-added .shop-qty-panel {
-        width: calc(58% - 8px);
-        margin-left: 8px;
+
+    .shop-qty-panel {
         opacity: 1;
+        visibility: visible;
+        transform: none;
         pointer-events: auto;
-        border-color: #A8CFB0;
+        border-color: var(--medium-green);
     }
 }
 
-/* Accessibility */
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
+/* Disable motion when requested by the device */
 @media (prefers-reduced-motion: reduce) {
-    .shop-page .shop-card,
-    .shop-page .shop-card-image img,
-    .shop-page .shop-quick-add,
-    .shop-page .shop-qty-panel,
-    .shop-page .shop-qty-btn,
-    .shop-page .shop-filter {
+
+    .shop-cart-action,
+    .shop-quick-add,
+    .shop-qty-panel {
         transition: none;
+        animation: none;
     }
 }

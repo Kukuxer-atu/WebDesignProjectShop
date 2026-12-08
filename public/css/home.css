@@ -1,28 +1,27 @@
 /* =========================================
-   CACTUSHOP — HOME PAGE
-   Shared colours and logo styles are in styles.css.
+   CACTUSHOP - HOME PAGE
 ========================================= */
 
-/* HERO: centre the shared logo and tagline. */
+/* HERO */
+
 .main-hero {
     width: 100%;
     text-align: center;
 }
 
 .hero-tagline {
-    color: #588265;
+    color: var(--muted-green);
     font-size: 19px;
     font-weight: 400;
     letter-spacing: 2px;
 }
 
 /* =========================================
-   CACTUS CATEGORIES — WOODEN SHELF
-   Desktop/tablet: one shelf beneath all four plants.
-   Mobile: one shelf beneath each pair of plants.
+   CACTUS CATEGORY SHELVES
 ========================================= */
 
-/* Two groups of two categories form a four-column desktop layout. */
+/* Four categories arranged in two groups */
+
 .category-shelf {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -37,13 +36,14 @@
     align-items: end;
     min-width: 0;
     position: relative;
-    z-index: 3; /* Keep the entire cactus row in front of the wooden shelf. */
+    z-index: 3;
 }
 
-/* The category name appears above its cactus. */
+/* Category link and label */
+
 .shelf-category {
     position: relative;
-    z-index: 3; /* On mobile, keep each pot above its own shelf. */
+    z-index: 3;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -63,12 +63,11 @@
     color: var(--green);
     font-size: 17px;
     font-weight: 600;
-    transition: background-color 0.2s ease;
+    transition: background-color var(--transition);
 }
 
-/* Bigger cactus images, lined up at the bottom.
-   Lower each pot by 14px so it overlaps the shelf's top edge.
-   The shelf remains behind the plant thanks to the stacking order. */
+/* Cactus images overlap the wooden shelf */
+
 .shelf-cactus {
     position: relative;
     top: 14px;
@@ -79,8 +78,10 @@
     height: 235px;
     object-fit: contain;
     object-position: center bottom;
-    transition: transform 0.2s ease;
+    transition: transform var(--transition);
 }
+
+/* Hover and keyboard focus */
 
 .shelf-category:hover .shelf-cactus,
 .shelf-category:focus-visible .shelf-cactus {
@@ -96,10 +97,8 @@
     outline-offset: 5px;
 }
 
-/* The shelf is a real grid row immediately below the cactuses.
-   Its aspect ratio matches the cropped image, so it cannot squash.
-   The small negative margin brings the shelf close to the pots;
-   the cactus rows above it stay visually in front. */
+/* One wooden shelf on desktop and tablet */
+
 .category-shelf::after {
     content: "";
     display: block;
@@ -113,15 +112,16 @@
     pointer-events: none;
 }
 
-/* Individual shelves are only needed on mobile. */
+/* Individual shelves are hidden on desktop */
+
 .category-shelf-row::after {
     content: none;
 }
 
 /* =========================================
    WELCOME SECTION
-   Promotional copy, Shop Now button and featured cactus.
 ========================================= */
+
 .welcome-section {
     background-color: var(--light-green);
     overflow: hidden;
@@ -129,7 +129,7 @@
 
 .welcome-section h2 {
     color: var(--green);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--heading-font);
     font-size: clamp(28px, 4vw, 48px);
     font-weight: bold;
     line-height: 1.2;
@@ -142,27 +142,6 @@
     line-height: 1.7;
 }
 
-.shop-now-btn {
-    background-color: var(--green);
-    border-color: var(--green);
-    color: var(--white);
-    font-size: 16px;
-    font-weight: 600;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.shop-now-btn:hover {
-    background-color: var(--medium-green);
-    border-color: var(--medium-green);
-    color: var(--white);
-    transform: translateY(-2px);
-}
-
-.shop-now-btn:focus-visible {
-    outline: 3px solid var(--pink);
-    outline-offset: 3px;
-}
-
 .welcome-cactus {
     width: 100%;
     max-width: 320px;
@@ -171,77 +150,56 @@
 }
 
 /* =========================================
-   WHY CHOOSE US
-   Benefit cards with pink icons.
+   TABLET (577-991px)
 ========================================= */
-.why-us-section { width: 100%; }
 
-.why-us-title {
-    color: var(--green);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 30px;
-    font-weight: bold;
-}
-
-.benefit-card {
-    padding: 20px 12px;
-    text-align: center;
-}
-
-.benefit-icon {
-    display: inline-block;
-    color: var(--pink);
-    font-size: 38px;
-    line-height: 1;
-}
-
-.benefit-title {
-    color: var(--green);
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.benefit-description {
-    color: #588265;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-/* =========================================
-   RESPONSIVE — TABLET (577–991px)
-========================================= */
 @media (min-width: 577px) and (max-width: 991px) {
+
     .cactushop-logo {
         font-size: clamp(55px, 8vw, 85px);
         letter-spacing: -2px;
     }
 
-    .hero-tagline { font-size: 17px; }
-    .shelf-cactus { max-width: 185px; height: 195px; top: 12px; }
-    .shelf-category-label { font-size: 16px; }
-    .welcome-section h2 { font-size: 34px; }
-    .welcome-section p { font-size: 15px; }
-    .welcome-cactus { max-height: 270px; }
-}
+    .hero-tagline {
+        font-size: 17px;
+    }
 
-/* Benefits begin scaling down on tablets. */
-@media (max-width: 991px) {
-    .why-us-title { font-size: 26px; }
-    .benefit-icon { font-size: 32px; }
-    .benefit-title { font-size: 16px; }
-    .benefit-description { font-size: 12px; }
+    .shelf-cactus {
+        max-width: 185px;
+        height: 195px;
+        top: 12px;
+    }
+
+    .shelf-category-label {
+        font-size: 16px;
+    }
+
+    .welcome-section h2 {
+        font-size: 34px;
+    }
+
+    .welcome-section p {
+        font-size: 15px;
+    }
+
+    .welcome-cactus {
+        max-height: 270px;
+    }
 }
 
 /* =========================================
-   RESPONSIVE — MOBILE (576px and below)
+   MOBILE (576px and below)
 ========================================= */
+
 @media (max-width: 576px) {
+
+    /* Hero and logo */
+
     .cactushop-logo {
         font-size: clamp(29px, 8vw, 48px);
         letter-spacing: -1px;
     }
 
-    /* For the logo variant with a cactus replacing the letter O. */
     .logo-cactus-o {
         width: 0.72em;
         height: 0.9em;
@@ -256,14 +214,17 @@
         letter-spacing: 1px;
     }
 
-    /* Stack the two category pairs, then add a shelf to each pair. */
+    /* Two wooden shelves on mobile */
+
     .category-shelf {
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        gap: var(--spacing-lg);
     }
 
-    .category-shelf::after { content: none; }
+    .category-shelf::after {
+        content: none;
+    }
 
     .category-shelf-row::after {
         content: "";
@@ -278,27 +239,47 @@
         pointer-events: none;
     }
 
-    .shelf-category { gap: 8px; padding: 4px 5px 0; }
-    .shelf-cactus { max-width: 155px; height: 155px; top: 10px; }
-    .shelf-category-label { padding: 4px 14px; font-size: 15px; }
+    .shelf-category {
+        gap: 8px;
+        padding: 4px 5px 0;
+    }
 
-    .welcome-section h2 { font-size: 29px; }
-    .welcome-section p { font-size: 14px; line-height: 1.6; }
-    .shop-now-btn { font-size: 14px; }
-    .welcome-cactus { max-width: 220px; max-height: 220px; }
+    .shelf-cactus {
+        max-width: 155px;
+        height: 155px;
+        top: 10px;
+    }
 
-    .why-us-title { font-size: 24px; }
-    .benefit-card { padding: 10px 4px; }
-    .benefit-icon { font-size: 27px; }
-    .benefit-title { font-size: 13px; }
-    .benefit-description { font-size: 11px; }
+    .shelf-category-label {
+        padding: 4px 14px;
+        font-size: 15px;
+    }
+
+    /* Welcome section */
+
+    .welcome-section h2 {
+        font-size: 29px;
+    }
+
+    .welcome-section p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .welcome-cactus {
+        max-width: 220px;
+        max-height: 220px;
+    }
 }
 
-/* Accessibility: reduce decorative motion when requested. */
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
     .shelf-category-label,
-    .shelf-cactus,
-    .shop-now-btn {
+    .shelf-cactus {
         transition: none;
     }
 }

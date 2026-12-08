@@ -51,45 +51,71 @@
           €{{product.price}}
         </p>
 
-        <form
-          class="product-buy-form"
-          action="/cart/add"
-          method="POST"
+        
+{{!-- Product purchase controls --}}
+<form class="product-buy-form">
+
+    <input
+        type="hidden"
+        name="productId"
+        value="{{product.id}}"
+    >
+
+    {{!-- Choose quantity --}}
+    <div class="quantity-control">
+
+        <button
+            type="button"
+            class="quantity-minus"
+            aria-label="Decrease quantity"
+        >−</button>
+
+        <input
+            type="number"
+            name="quantity"
+            value="1"
+            min="1"
+            max="99"
+            step="1"
+            aria-label="Quantity"
+            class="quantity-input"
         >
-          <input
-            type="hidden"
-            name="productId"
-            value="{{product.id}}"
-          >
 
-          <div class="quantity-control">
-            <button
-              type="button"
-              class="quantity-minus"
-              aria-label="Decrease quantity"
-            >−</button>
+        <button
+            type="button"
+            class="quantity-plus"
+            aria-label="Increase quantity"
+        >+</button>
 
-            <input
-              type="number"
-              name="quantity"
-              value="1"
-              min="1"
-              max="99"
-              aria-label="Quantity"
-              class="quantity-input"
-            >
+    </div>
 
-            <button
-              type="button"
-              class="quantity-plus"
-              aria-label="Increase quantity"
-            >+</button>
-          </div>
+    {{!-- Add without leaving the page --}}
+    <button
+        type="button"
+        class="product-cart-btn"
+        data-product-add
+    >
+        Add to Cart
+    </button>
 
-          <button type="submit" class="product-buy-btn">
-            Buy Now
-          </button>
-        </form>
+    {{!-- Add and redirect to cart --}}
+    <button
+        type="submit"
+        class="product-buy-btn"
+    >
+        Buy Now
+    </button>
+
+    {{!-- Accessible confirmation --}}
+    <span
+        class="visually-hidden"
+        data-product-feedback
+        role="status"
+        aria-live="polite"
+    ></span>
+
+</form>
+
 
       </div>
 

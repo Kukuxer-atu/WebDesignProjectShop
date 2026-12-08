@@ -1,0 +1,22 @@
+{{!-- views/partials/cartShelves.hbs --}}
+<section class="cart-display" aria-label="Your cactus collection">
+    <div class="cart-collection-heading">
+        <h2>Your collection</h2>
+        <p>Every cactus has its own little place.</p>
+    </div>
+
+    <div id="cart-shelves" class="cart-shelves"></div>
+
+    <p id="cart-empty" class="cart-empty" hidden>
+        Your shelves are empty.
+        <a href="/shop">Explore the cactuses</a>
+    </p>
+    <p id="cart-error" class="cart-error" role="alert" hidden></p>
+
+    {{!-- JavaScript clones a row, then adds 4 / 3 / 2 products per shelf. --}}
+    <template id="cart-shelf-template">
+        <div class="cart-shelf-row">
+            <div class="cart-shelf-plants"></div>
+        </div>
+    </template>
+</section>
