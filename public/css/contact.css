@@ -1,0 +1,29 @@
+.contact-title,
+.contact-page h2 {
+    font-family: var(--heading-font);
+    font-weight: bold;
+}
+
+.contact-title {
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+.contact-image {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+}
+
+.contact-form {
+    background: var(--light-green);
+}
+
+.contact-form .form-control {
+    border-color: var(--muted-green);
+}
+
+.contact-form .form-control:focus {
+    border-color: var(--green);
+    outline: 2px solid var(--green);
+    box-shadow: none;
+}

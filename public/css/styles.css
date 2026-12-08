@@ -11,12 +11,13 @@
 
     --pink: #EA8DA8;
     --light-pink: #FCE9EF;
+    --dark-pink: #C36A85;
 
     --cream: #FBFAF5;
     --white: #FFFFFF;
 
     --text-color: #263D2D;
-    --muted-green: #588265;
+    --muted-green: #4F7059;
     --muted-text: #718476;
 
     --body-font: Arial, Helvetica, sans-serif;
@@ -136,7 +137,7 @@ button:focus-visible {
     align-items: center;
     justify-content: center;
     background: var(--pink);
-    color: var(--green);
+    color: var(--text-color);
     border-radius: 50%;
     font-size: 12px;
     font-weight: bold;
@@ -311,7 +312,7 @@ button:focus-visible {
 }
 
 .footer-copyright {
-    color: var(--muted-text);
+    color: var(--muted-green);
     font-size: 12px;
 }
 

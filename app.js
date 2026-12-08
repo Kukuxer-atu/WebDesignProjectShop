@@ -170,10 +170,24 @@ app.get("/cart", (req, res) => {
    CONTACT PAGE
 ========================================= */
 
+/* =========================================
+   CONTACT PAGE
+========================================= */
+
 app.get("/contact", (req, res) => {
     res.render("pages/contact", {
         head: { title: "Contact | CactuShop" },
-        state: { contact: true }
+        state: { contact: true },
+        pageCss: "contact.css"
+    });
+});
+
+app.post("/contact", (req, res) => {
+    res.render("pages/contact", {
+        head: { title: "Contact | CactuShop" },
+        state: { contact: true },
+        pageCss: "contact.css",
+        success: "Form submitted successfully."
     });
 });
 
