@@ -76,7 +76,7 @@ app.get("/", (req, res) => {
     res.render("pages/index", {
         head: { title: "Home | CactuShop" },
         state: { home: true },
-        pageCss: "home.css"
+        pageCss: "home.min.css"
     });
 });
 
@@ -89,7 +89,7 @@ app.get("/about", (req, res) => {
     res.render("pages/about", {
         head: { title: "About Us | CactuShop" },
         state: { about: true },
-        pageCss: "about.css"
+        pageCss: "about.min.css"
     });
 });
 
@@ -122,7 +122,7 @@ app.get("/shop", (req, res) => {
     res.render("pages/shop", {
         head: { title: "Shop | CactuShop" },
         state: { shop: true },
-        pageCss: "shop.css",
+        pageCss: "shop.min.css",
 
         products: filteredProducts,
         categories: categories,
@@ -147,7 +147,7 @@ app.get("/product/:id", (req, res) => {
     res.render("pages/product", {
         head: { title: product.name + " | CactuShop" },
         state: { product: true },
-        pageCss: "product.css",
+        pageCss: "product.min.css",
         product: product
     });
 });
@@ -161,7 +161,7 @@ app.get("/cart", (req, res) => {
     res.render("pages/cart", {
         head: { title: "Cart | CactuShop" },
         state: { cart: true },
-        pageCss: "cart.css"
+        pageCss: "cart.min.css"
     });
 });
 
@@ -178,7 +178,7 @@ app.get("/contact", (req, res) => {
     res.render("pages/contact", {
         head: { title: "Contact | CactuShop" },
         state: { contact: true },
-        pageCss: "contact.css"
+        pageCss: "contact.min.css"
     });
 });
 
@@ -186,7 +186,7 @@ app.post("/contact", (req, res) => {
     res.render("pages/contact", {
         head: { title: "Contact | CactuShop" },
         state: { contact: true },
-        pageCss: "contact.css",
+        pageCss: "contact.min.css",
         success: "Form submitted successfully."
     });
 });

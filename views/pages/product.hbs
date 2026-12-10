@@ -1,126 +1,89 @@
-
 <main class="cactus-product-page">
 
-  <a href="/shop" class="product-back-link">
-    <i class="bi bi-arrow-left"></i>
-    <span>Back to Shop</span>
-  </a>
-  
-
-  <section class="product-showcase">
-
-    <!-- LEFT: WATERCOLOUR CACTUS -->
-    
-<!-- LEFT: CACTUS AND SOIL -->
-<div class="product-visual">
-
-    <div class="product-image-wrap">
-        <img
-            src="{{product.image}}"
-            alt="{{product.alt}}"
-            class="product-cactus-image"
-        >
-    </div>
-
-    <!-- Soil beneath the cactus -->
-    <div class="product-ground" aria-hidden="true"></div>
-
-</div>
+    <a href="/shop" class="product-back-link">
+        <i class="bi bi-arrow-left"></i>
+        <span>Back to Shop</span>
+    </a>
 
 
-    <!-- RIGHT: PRODUCT DETAILS -->
-    <div class="product-details">
+    <section class="product-showcase">
 
-      <span class="product-category animate-detail">
-        {{product.category}}
-      </span>
+        <!-- LEFT: WATERCOLOUR CACTUS -->
 
-      <h1 class="product-name animate-detail">
-        {{product.name}}
-      </h1>
+        <!-- LEFT: CACTUS AND SOIL -->
+        <div class="product-visual">
 
-      <div class="product-underline animate-detail"></div>
+            <div class="product-image-wrap">
+                <img src="{{product.image}}" alt="{{product.alt}}" class="product-cactus-image">
+            </div>
 
-      <p class="product-description animate-detail">
-        {{product.description}}
-      </p>
+            <!-- Soil beneath the cactus -->
+            <div class="product-ground" aria-hidden="true"></div>
 
-      <div class="product-purchase animate-detail">
-
-        <p class="product-price">
-          €{{product.price}}
-        </p>
-
-        
-{{!-- Product purchase controls --}}
-<form class="product-buy-form">
-
-    <input
-        type="hidden"
-        name="productId"
-        value="{{product.id}}"
-    >
-
-    {{!-- Choose quantity --}}
-    <div class="quantity-control">
-
-        <button
-            type="button"
-            class="quantity-minus"
-            aria-label="Decrease quantity"
-        >−</button>
-
-        <input
-            type="number"
-            name="quantity"
-            value="1"
-            min="1"
-            max="99"
-            step="1"
-            aria-label="Quantity"
-            class="quantity-input"
-        >
-
-        <button
-            type="button"
-            class="quantity-plus"
-            aria-label="Increase quantity"
-        >+</button>
-
-    </div>
-
-    {{!-- Add without leaving the page --}}
-    <button
-        type="button"
-        class="product-cart-btn"
-        data-product-add
-    >
-        Add to Cart
-    </button>
-
-    {{!-- Add and redirect to cart --}}
-    <button
-        type="submit"
-        class="product-buy-btn"
-    >
-        Buy Now
-    </button>
-
-    {{!-- Accessible confirmation --}}
-    <span
-        class="visually-hidden"
-        data-product-feedback
-        role="status"
-        aria-live="polite"
-    ></span>
-
-</form>
+        </div>
 
 
-      </div>
+        <!-- RIGHT: PRODUCT DETAILS -->
+        <div class="product-details">
 
-    </div>
-  </section>
+            <span class="product-category animate-detail">
+                {{product.category}}
+            </span>
+
+            <h1 class="product-name animate-detail">
+                {{product.name}}
+            </h1>
+
+            <div class="product-underline animate-detail"></div>
+
+            <p class="product-description animate-detail">
+                {{product.description}}
+            </p>
+
+            <div class="product-purchase animate-detail">
+
+                <p class="product-price">
+                    €{{product.price}}
+                </p>
+
+
+                {{!-- Product purchase controls --}}
+                <form class="product-buy-form">
+
+                    <input type="hidden" name="productId" value="{{product.id}}">
+
+                    {{!-- Choose quantity --}}
+                    <div class="quantity-control">
+
+                        <button type="button" class="quantity-minus" aria-label="Decrease quantity">−</button>
+
+                        <input type="number" name="quantity" value="1" min="1" max="99" step="1" aria-label="Quantity"
+                            class="quantity-input">
+
+                        <button type="button" class="quantity-plus" aria-label="Increase quantity">+</button>
+
+                    </div>
+
+                    {{!-- Add without leaving the page --}}
+                    <button type="button" class="product-cart-btn" data-product-add>
+                        Add to Cart
+                    </button>
+
+                    {{!-- Add and redirect to cart --}}
+                    <button type="submit" class="product-buy-btn">
+                        Buy Now
+                    </button>
+
+                    {{!-- Accessible confirmation --}}
+                    <span class="visually-hidden" data-product-feedback role="status" aria-live="polite"></span>
+
+                </form>
+
+
+            </div>
+
+        </div>
+    </section>
 </main>
 
-<script src="/js/product.js" defer></script>
+<script src="/js/product.min.js" defer></script>
